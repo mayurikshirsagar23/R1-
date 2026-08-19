@@ -1,1 +1,25 @@
-<h1>Welcome to 2026 Q1 - R1</h1>
+pipeline{
+            agent{
+                label{
+                    label "built-in"
+                    customworkspace "/mnt/projects"
+                }
+            }
+         }
+         stages{
+             stage(install-httpd){
+                steps{
+                sh "sudo yum install httpd -y"
+                sh "sudo chmod -R 777 /var/www/html"
+                sh "sudo systemctl start start httpd"
+                }
+             }
+             stage{"deploy"}{
+                steps{
+                    sh "sudo cp /mnt/projects/index.html /var/www/html/"
+                    sh "sudo chmod 777 /var/www/html/index.html"
+                }
+             }
+             
+             
+             }
